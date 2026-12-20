@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Hind Siliguri", sans-serif;
+  --font-serif-ui: "Lora", "Hind Siliguri", Georgia, serif;
+  --font-sans: "Hind Siliguri", system-ui, -apple-system, sans-serif;
+
+  --color-canvas: #F4F7FC;
+  --color-royal: #0F47C6;
+  --color-royal-bright: #1D4ED8;
+  --color-navy: #061442;
+  --color-navy-wordmark: #061F4D;
+  --color-orange-wordmark: #F26522;
+  --color-completed: #16A34A;
+  --color-support-red: #DC2626;
+  --color-bkash: #E2136E;
+  --color-nagad: #F26522;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #E9EFF9;
+    color: #0F172A;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, a, input {
+    outline-color: #1D4ED8;
+  }
+}
+
+.font-brand {
+  font-family: var(--font-display);
+}
+
+.font-ui-serif {
+  font-family: var(--font-serif-ui);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

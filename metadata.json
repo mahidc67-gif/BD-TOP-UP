@@ -1,0 +1,6 @@
+{
+  "name": "BD Top up",
+  "description": "Fast and trusted Free Fire diamond top-up, Weekly/Monthly membership, Level Up Pass, and Unipin voucher platform in Bangladesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

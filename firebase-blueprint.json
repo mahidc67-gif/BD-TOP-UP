@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private customer profile and wallet balance document owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "balance": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "balance", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer top-up or voucher order. Every new order starts in Processing status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "productTitle": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "packageId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "packageLabel": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "price": { "type": "number" },
+        "playerUid": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "paymentMethod": { "type": "string", "enum": ["Wallet Pay", "bKash", "Nagad"] },
+        "trxId": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["Processing", "Completed", "Cancelled"] },
+        "cancelReason": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "orderNumber", "userId", "customerName", "productId", "productTitle",
+        "packageId", "packageLabel", "price", "playerUid", "paymentMethod",
+        "trxId", "status", "cancelReason", "createdAt", "updatedAt"
+      ]
+    },
+    "PublicOrder": {
+      "title": "Public Order Feed Item",
+      "description": "Non-PII snapshot of a placed order shown in the Latest Orders feed.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "packageLabel": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "price": { "type": "number" },
+        "initial": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "bgColor": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "status": { "type": "string", "enum": ["Processing", "Completed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "userId", "customerName", "packageLabel", "price",
+        "initial", "bgColor", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "Deposit": {
+      "title": "Wallet Deposit Request",
+      "description": "Manual bKash or Nagad Add Money verification request.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "gateway": { "type": "string", "enum": ["bkash", "nagad"] },
+        "amount": { "type": "number" },
+        "trxId": { "type": "string", "minLength": 5, "maxLength": 64 },
+        "receiverNumber": { "type": "string", "minLength": 11, "maxLength": 20 },
+        "status": { "type": "string", "enum": ["Processing", "Approved", "Rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "userId", "customerName", "gateway", "amount",
+        "trxId", "receiverNumber", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "CodeVoucher": {
+      "title": "Voucher Code",
+      "description": "Admin-issued Unipin or game voucher code belonging to a specific user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "productTitle": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "packageLabel": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "code": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "used": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "orderId", "productTitle", "packageLabel", "code", "used", "createdAt"]
+    },
+    "ProductDoc": {
+      "title": "Catalog Product",
+      "description": "Storefront game top-up product and packages managed exclusively by admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "banglaSubtitle": { "type": "string", "maxLength": 100 },
+        "categoryLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "image": { "type": "string", "minLength": 1, "maxLength": 120000 },
+        "requiresUid": { "type": "boolean" },
+        "uidLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "uidPlaceholder": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "packages": { "type": "array" },
+        "rules": { "type": "array" },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "title", "banglaSubtitle", "categoryLabel", "image",
+        "requiresUid", "uidLabel", "uidPlaceholder", "packages", "rules",
+        "sortOrder", "active", "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "Site Settings",
+      "description": "Global BD Top up storefront configuration managed exclusively by admin.",
+      "type": "object",
+      "properties": {
+        "brandFirst": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "brandSecond": { "type": "string", "maxLength": 32 },
+        "logoUrl": { "type": "string", "minLength": 1, "maxLength": 120000 },
+        "noticeEnabled": { "type": "boolean" },
+        "noticeTitle": { "type": "string", "maxLength": 40 },
+        "noticeText": { "type": "string", "maxLength": 500 },
+        "heroBanners": { "type": "array" },
+        "bkashEnabled": { "type": "boolean" },
+        "bkashNumber": { "type": "string", "maxLength": 20 },
+        "nagadEnabled": { "type": "boolean" },
+        "nagadNumber": { "type": "string", "maxLength": 20 },
+        "helplinePhone": { "type": "string", "maxLength": 24 },
+        "helplineHours": { "type": "string", "maxLength": 40 },
+        "whatsappNumber": { "type": "string", "maxLength": 24 },
+        "telegramSupportUrl": { "type": "string", "maxLength": 240 },
+        "telegramGroupUrl": { "type": "string", "maxLength": 240 },
+        "supportEmail": { "type": "string", "maxLength": 120 },
+        "facebookUrl": { "type": "string", "maxLength": 240 },
+        "instagramUrl": { "type": "string", "maxLength": 240 },
+        "youtubeUrl": { "type": "string", "maxLength": 240 },
+        "appDownloadUrl": { "type": "string", "maxLength": 240 },
+        "copyrightText": { "type": "string", "maxLength": 180 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "brandFirst", "brandSecond", "logoUrl", "noticeEnabled", "noticeTitle", "noticeText",
+        "heroBanners", "bkashEnabled", "bkashNumber", "nagadEnabled", "nagadNumber",
+        "helplinePhone", "helplineHours", "whatsappNumber", "telegramSupportUrl",
+        "telegramGroupUrl", "supportEmail", "facebookUrl", "instagramUrl", "youtubeUrl",
+        "appDownloadUrl", "copyrightText", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile and wallet balance document."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private customer orders; always created with status Processing."
+    },
+    "/public_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/PublicOrder" },
+      "description": "Public non-PII Latest Orders feed synced atomically with orders."
+    },
+    "/deposits/{depositId}": {
+      "schema": { "$ref": "#/entities/Deposit" },
+      "description": "Manual bKash/Nagad wallet deposit verification requests."
+    },
+    "/codes/{codeId}": {
+      "schema": { "$ref": "#/entities/CodeVoucher" },
+      "description": "Admin-issued Unipin voucher codes delivered to customers."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/ProductDoc" },
+      "description": "Dynamic catalog products and pricing controlled by admin."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global site branding, banners, payment numbers, and contact links controlled by admin."
+    }
+  }
+}
